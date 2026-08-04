@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 
 interface Position {
   x: number;
@@ -21,6 +21,79 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [position, setPosition] = useState<Position>({ x: 0, y: 0 });
   const [opacity, setOpacity] = useState<number>(0);
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const animFrameRef = useRef<number>(0);
+
+  // Detect touch / no-hover devices
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: none)');
+    setIsTouchDevice(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setIsTouchDevice(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  // Auto-animate spotlight on mobile when card enters viewport
+  const animateSpotlight = useCallback(() => {
+    if (!divRef.current) return;
+    const rect = divRef.current.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    const duration = 1200; // ms
+    const startTime = performance.now();
+
+    setOpacity(0.7);
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const t = Math.min(elapsed / duration, 1);
+
+      // Animate from top-left to center to bottom-right
+      const easedT = t < 0.5
+        ? 2 * t * t
+        : -1 + (4 - 2 * t) * t;
+
+      const x = easedT * w;
+      const y = easedT * h;
+      setPosition({ x, y });
+
+      if (t < 1) {
+        animFrameRef.current = requestAnimationFrame(step);
+      } else {
+        // Fade out after animation completes
+        setTimeout(() => setOpacity(0), 400);
+      }
+    };
+
+    animFrameRef.current = requestAnimationFrame(step);
+  }, []);
+
+  // IntersectionObserver for mobile auto-trigger
+  useEffect(() => {
+    if (!isTouchDevice || !divRef.current) return;
+
+    const el = divRef.current;
+    let hasAnimated = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasAnimated) {
+            hasAnimated = true;
+            animateSpotlight();
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+    };
+  }, [isTouchDevice, animateSpotlight]);
 
   const handleMouseMove: React.MouseEventHandler<HTMLDivElement> = e => {
     if (!divRef.current || isFocused) return;

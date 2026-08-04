@@ -41,10 +41,12 @@ export function BurbujaWhatsApp({ className }: { className?: string }) {
           aria-label={`Escribinos por WhatsApp al ${NEGOCIO.telefonoVisible}`}
           className="group relative flex items-center gap-2.5"
         >
-          <span className="relative flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-300 group-hover:scale-105">
-            {/* Anillo pulsante. `motion-reduce` lo apaga. */}
-            <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-40 motion-reduce:animate-none" />
-            <GlifoWhatsApp className="relative size-7" />
+          <span className="relative flex size-[60px] items-center justify-center rounded-full bg-[#25D366]/30 text-white shadow-[0_0_25px_rgba(37,211,102,0.45)] ring-1 ring-white/25 backdrop-blur-xl transition-all duration-300 group-hover:scale-110 group-hover:bg-[#25D366]/50 group-hover:shadow-[0_0_35px_rgba(37,211,102,0.65)]">
+            {/* Anillo pulsante glassmorphism. `motion-reduce` lo apaga. */}
+            <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366]/25 ring-1 ring-[#25D366]/30 motion-reduce:animate-none" />
+            {/* Brillo sutil interior */}
+            <span className="absolute inset-[2px] rounded-full bg-gradient-to-br from-white/15 to-transparent pointer-events-none" />
+            <GlifoWhatsApp className="relative size-7 drop-shadow-[0_0_6px_rgba(255,255,255,0.5)]" />
           </span>
         </a>
       </Magnet>
