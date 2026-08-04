@@ -10,7 +10,7 @@ import {
   buscarTecnica,
   buscarUbicacion,
 } from "@/lib/catalogo";
-import { NEGOCIO, linkWhatsApp } from "@/lib/negocio";
+import { linkWhatsApp } from "@/lib/negocio";
 import { capturarUtm, leerUtm, origenLegible } from "@/lib/utm";
 import { PasosWizard, type DefinicionPaso } from "./PasosWizard";
 import { PasoPrenda } from "./PasoPrenda";
@@ -197,9 +197,15 @@ export function Cotizador() {
         </div>
       )}
 
-      <p className="mt-6 text-center text-xs text-[var(--color-tinta-media)] sm:text-left">
-        ¿Preferís hablar directo? Escribinos al {NEGOCIO.telefonoVisible}.
-      </p>
+      <a
+        href={linkWhatsApp("Hola, quiero pedir presupuesto para uniformes de mi empresa.")}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--color-borde)] px-4 py-3 text-sm font-semibold text-[var(--color-tinta)] transition-colors hover:bg-[var(--color-crema-honda)] sm:w-auto"
+      >
+        <MessageCircle className="size-4" />
+        Preferís hablar directo por WhatsApp
+      </a>
     </div>
   );
 }

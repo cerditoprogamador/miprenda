@@ -1,5 +1,6 @@
 import { BarraCTAFija } from "@/components/cotizador/BarraCTAFija";
 import { Asesoramiento } from "@/components/site/Asesoramiento";
+import { BannerDisenoWeb } from "@/components/site/BannerDisenoWeb";
 import { Footer } from "@/components/site/Footer";
 import { GaleriaTrabajos } from "@/components/site/GaleriaTrabajos";
 import { Header } from "@/components/site/Header";
@@ -21,6 +22,7 @@ export default function Home() {
         <GaleriaTrabajos />
         <SeccionCotizar />
         <Asesoramiento />
+        <BannerDisenoWeb />
       </main>
       <Footer />
       <BarraCTAFija />

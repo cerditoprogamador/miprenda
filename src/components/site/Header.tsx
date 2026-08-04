@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Isologo } from "@/components/brand/Isologo";
 import { NEGOCIO, linkWhatsApp } from "@/lib/negocio";
@@ -23,6 +24,14 @@ const LINKS = [
 ];
 
 export function Header() {
+  const pathname = usePathname();
+  // Las anclas (#sectores, #inicio, etc.) solo existen en la home: fuera de
+  // ella hay que volver a "/" primero para que el navegador las resuelva.
+  const enHome = pathname === "/";
+  const hrefInicio = enHome ? "#inicio" : "/";
+  const resolverHref = (href: string) =>
+    href.startsWith("#") && !enHome ? `/${href}` : href;
+
   const [abierto, setAbierto] = useState(false);
   const [conFondo, setConFondo] = useState(false);
 
@@ -50,7 +59,7 @@ export function Header() {
       )}
     >
       <div className="contenedor flex h-16 items-center justify-between sm:h-20">
-        <a href="#inicio" className="shrink-0">
+        <a href={hrefInicio} className="shrink-0">
           <Isologo variante="lockup" titulo="Mi Prenda — Inicio" />
         </a>
 
@@ -58,7 +67,7 @@ export function Header() {
           {LINKS.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={resolverHref(l.href)}
               className="text-sm font-semibold text-[var(--color-tinta)] transition-colors hover:text-[var(--color-marca-fuerte)]"
             >
               {l.label}
@@ -68,7 +77,7 @@ export function Header() {
 
         <div className="hidden items-center gap-4 md:flex">
           <a
-            href="#cotizar"
+            href={resolverHref("#cotizar")}
             className="rounded-lg bg-[var(--color-tinta)] px-5 py-2.5 text-sm font-bold text-[var(--color-crema)] transition-colors hover:bg-[var(--color-marca-fuerte)] hover:text-[var(--color-tinta)]"
           >
             Pedir presupuesto
@@ -98,7 +107,7 @@ export function Header() {
           {LINKS.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={resolverHref(l.href)}
               onClick={() => setAbierto(false)}
               className="rounded-lg px-2 py-3 text-base font-semibold text-[var(--color-tinta)] hover:bg-[var(--color-crema-honda)]"
             >

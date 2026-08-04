@@ -1,18 +1,60 @@
 "use client";
 
-import { Camera } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
+import Masonry from "@/components/Masonry";
+import { NEGOCIO } from "@/lib/negocio";
 
 /**
- * Placeholder honesto de la galería de trabajos.
+ * Galería de trabajos.
  *
- * El plan marca las fotos de producto como bloqueante (punto 5 del
- * diagnóstico: el sitio actual no tiene ni una imagen). Acá va `Masonry` de
- * ReactBits en cuanto el cliente entregue las 12–15 fotos mínimas — ese
- * componente pide URLs de imagen reales (`img: string`) y precarga cada una,
- * así que no tiene sentido alimentarlo con imágenes inventadas mientras
- * tanto. Se deja el bloque marcado en vez de simularlo con fotos de stock.
+ * Mientras el cliente entrega las fotos reales de pedidos (12–15 mínimo,
+ * ver plan), se muestran fotos de stock de Unsplash como relleno visual —
+ * mejor una galería con vida que 8 recuadros con un ícono de cámara. La
+ * leyenda de abajo deja claro que son ilustrativas, no trabajos entregados.
  */
+const FOTOS_STOCK = [
+  {
+    id: "1",
+    img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80",
+    height: 720,
+  },
+  {
+    id: "2",
+    img: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600&q=80",
+    height: 500,
+  },
+  {
+    id: "3",
+    img: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=600&q=80",
+    height: 620,
+  },
+  {
+    id: "4",
+    img: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&q=80",
+    height: 480,
+  },
+  {
+    id: "5",
+    img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&q=80",
+    height: 560,
+  },
+  {
+    id: "6",
+    img: "https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80",
+    height: 700,
+  },
+  {
+    id: "7",
+    img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80",
+    height: 520,
+  },
+  {
+    id: "8",
+    img: "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&q=80",
+    height: 640,
+  },
+].map((f) => ({ ...f, url: NEGOCIO.instagram }));
+
 export function GaleriaTrabajos() {
   return (
     <section className="contenedor py-20 sm:py-28">
@@ -31,20 +73,13 @@ export function GaleriaTrabajos() {
         </ScrollReveal>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {Array.from({ length: 8 }).map((_, i) => (
-          <div
-            key={i}
-            className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--color-borde)] bg-[var(--color-crema-honda)] text-[var(--color-tinta-media)]"
-          >
-            <Camera className="size-6 opacity-50" aria-hidden />
-          </div>
-        ))}
+      <div className="h-[640px] sm:h-[760px]">
+        <Masonry items={FOTOS_STOCK} animateFrom="bottom" blurToFocus />
       </div>
 
       <p className="mt-6 max-w-lg text-sm text-[var(--color-tinta-media)]">
-        Estamos sumando fotos de bordado, serigrafía y DTF de pedidos
-        entregados. Mientras tanto, pedinos ejemplos por WhatsApp.
+        Fotos ilustrativas mientras sumamos las de bordado, serigrafía y DTF
+        de pedidos entregados. Mientras tanto, pedinos ejemplos por WhatsApp.
       </p>
     </section>
   );
