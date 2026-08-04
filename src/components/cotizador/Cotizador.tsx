@@ -2,7 +2,14 @@
 
 import { AlertTriangle, MessageCircle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { TRAMOS_CANTIDAD, buscarPrenda } from "@/lib/catalogo";
+import {
+  TRAMOS_CANTIDAD,
+  buscarColor,
+  buscarPrenda,
+  buscarTamanio,
+  buscarTecnica,
+  buscarUbicacion,
+} from "@/lib/catalogo";
 import { NEGOCIO, linkWhatsApp } from "@/lib/negocio";
 import { capturarUtm, leerUtm, origenLegible } from "@/lib/utm";
 import { PasosWizard, type DefinicionPaso } from "./PasosWizard";
@@ -90,13 +97,19 @@ export function Cotizador() {
 
   const tramo = TRAMOS_CANTIDAD.find((t) => t.value === datos.tramo);
   const prenda = buscarPrenda(datos.prenda);
+  const tecnica = buscarTecnica(datos.tecnica);
+  const color = buscarColor(datos.color);
+  const ubicacion = buscarUbicacion(datos.prenda, datos.ubicacion);
+  const tamanio = buscarTamanio(datos.tamanio);
 
   const mensajeWhatsAppFallback = [
     "Hola, quiero pedir presupuesto (intenté por el formulario y no se pudo enviar):",
     prenda && `- Prenda: ${prenda.label}${datos.tipoPrenda ? ` (${datos.tipoPrenda})` : ""}`,
     tramo && `- Cantidad: ${tramo.label} unidades`,
-    datos.tecnica && `- Técnica: ${datos.tecnica}`,
-    datos.color && `- Color: ${datos.color}`,
+    tecnica && `- Técnica: ${tecnica.label}`,
+    color && `- Color: ${color.label}`,
+    ubicacion && `- Ubicación: ${ubicacion.label}`,
+    tamanio && `- Tamaño logo: ${tamanio.label}`,
     `- Empresa: ${datos.empresa || "-"}`,
     `- Contacto: ${datos.contacto || "-"}`,
     datos.observaciones && `- Observaciones: ${datos.observaciones}`,

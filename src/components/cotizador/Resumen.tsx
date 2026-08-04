@@ -1,5 +1,5 @@
 import { CheckCircle2, MessageCircle } from "lucide-react";
-import { buscarColor, buscarPrenda, buscarTecnica } from "@/lib/catalogo";
+import { buscarColor, buscarPrenda, buscarTamanio, buscarTecnica, buscarUbicacion } from "@/lib/catalogo";
 import { ESTIMADOR_ACTIVO, estimar, formatearPesos } from "@/lib/precios";
 import { NEGOCIO, linkWhatsApp } from "@/lib/negocio";
 import type { DatosPedido } from "./tipos";
@@ -19,6 +19,8 @@ export function Resumen({ datos, tramoUnidades }: {
   const prenda = buscarPrenda(datos.prenda);
   const tecnica = buscarTecnica(datos.tecnica);
   const color = buscarColor(datos.color);
+  const ubicacion = buscarUbicacion(datos.prenda, datos.ubicacion);
+  const tamanio = buscarTamanio(datos.tamanio);
 
   const estimacion =
     tramoUnidades &&
@@ -30,9 +32,11 @@ export function Resumen({ datos, tramoUnidades }: {
 
   const mensajeWhatsApp = [
     `Hola, quiero pedir presupuesto:`,
-    prenda && `- Prenda: ${prenda.label}`,
+    prenda && `- Prenda: ${prenda.label}${datos.tipoPrenda ? ` (${datos.tipoPrenda})` : ""}`,
     tecnica && `- Técnica: ${tecnica.label}`,
     color && `- Color: ${color.label}`,
+    ubicacion && `- Ubicación: ${ubicacion.label}`,
+    tamanio && `- Tamaño logo: ${tamanio.label}`,
     tramoUnidades && `- Cantidad: ${tramoUnidades.min} a ${tramoUnidades.max} unidades`,
     datos.empresa && `- Empresa: ${datos.empresa}`,
   ]

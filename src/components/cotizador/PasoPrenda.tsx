@@ -1,7 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { PRENDAS } from "@/lib/catalogo";
+import { PRENDAS, obtenerUbicaciones } from "@/lib/catalogo";
 import { cn } from "@/lib/utils";
 import { IconoPrenda } from "./IconoPrenda";
 import type { DatosPedido } from "./tipos";
@@ -26,12 +26,14 @@ export function PasoPrenda({
               type="button"
               role="radio"
               aria-checked={activo}
-              onClick={() =>
+              onClick={() => {
+                const u = obtenerUbicaciones(p.value);
                 onChange({
                   prenda: p.value,
                   tipoPrenda: p.tipos[0]?.value ?? "",
-                })
-              }
+                  ubicacion: u[0]?.value ?? "",
+                });
+              }}
               className={cn(
                 "relative flex flex-col items-center gap-2 rounded-xl border px-3 py-4 transition-all",
                 activo
@@ -56,7 +58,14 @@ export function PasoPrenda({
 
       <button
         type="button"
-        onClick={() => onChange({ prenda: "otro", tipoPrenda: "otro" })}
+        onClick={() => {
+          const u = obtenerUbicaciones("otro");
+          onChange({
+            prenda: "otro",
+            tipoPrenda: "otro",
+            ubicacion: u[0]?.value ?? "",
+          });
+        }}
         className={cn(
           "self-start text-sm font-semibold underline decoration-dotted underline-offset-4 transition-colors",
           datos.prenda === "otro"

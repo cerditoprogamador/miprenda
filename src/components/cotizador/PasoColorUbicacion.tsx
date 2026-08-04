@@ -1,6 +1,7 @@
 "use client";
 
-import { COLORES, TAMANIOS, UBICACIONES, buscarColor } from "@/lib/catalogo";
+import { useEffect } from "react";
+import { COLORES, TAMANIOS, buscarColor, obtenerUbicaciones } from "@/lib/catalogo";
 import { GrupoTarjetas, SelectorColor } from "./Controles";
 import { MockupPrenda } from "./MockupPrenda";
 import type { DatosPedido } from "./tipos";
@@ -14,6 +15,17 @@ export function PasoColorUbicacion({
 }) {
   const sinLogo = datos.tecnica === "sin_personalizacion";
   const color = buscarColor(datos.color);
+  const ubicacionesDisponibles = obtenerUbicaciones(datos.prenda);
+
+  // Asegura que la ubicación elegida sea válida para la prenda seleccionada.
+  useEffect(() => {
+    if (!sinLogo && (!datos.ubicacion || !ubicacionesDisponibles.some((u) => u.value === datos.ubicacion))) {
+      const defaultUbicacion = ubicacionesDisponibles[0]?.value ?? "";
+      if (defaultUbicacion && defaultUbicacion !== datos.ubicacion) {
+        onChange({ ubicacion: defaultUbicacion });
+      }
+    }
+  }, [datos.prenda, datos.ubicacion, sinLogo, ubicacionesDisponibles, onChange]);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_260px] lg:items-start">
@@ -29,7 +41,7 @@ export function PasoColorUbicacion({
             <GrupoTarjetas
               nombre="ubicacion"
               etiqueta="Ubicación del logo"
-              opciones={UBICACIONES}
+              opciones={ubicacionesDisponibles}
               valor={datos.ubicacion}
               onChange={(v) => onChange({ ubicacion: v })}
               columnas={3}

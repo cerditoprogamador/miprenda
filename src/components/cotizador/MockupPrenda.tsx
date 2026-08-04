@@ -70,6 +70,9 @@ function Detalles({ prenda, trazo }: { prenda: string; trazo: string }) {
         <>
           <path d="M62 20 H138" {...comun} />
           <path d="M100 34 V118" {...comun} />
+          <path d="M62 48 H138" {...comun} />
+          <path d="M70 48 Q68 76 82 82" {...comun} />
+          <path d="M130 48 Q132 76 118 82" {...comun} />
         </>
       );
     default:
@@ -77,18 +80,72 @@ function Detalles({ prenda, trazo }: { prenda: string; trazo: string }) {
   }
 }
 
-const POSICIONES: Record<string, { x: number; y: number }> = {
-  pecho_izquierdo: { x: 74, y: 96 },
-  pecho_centro: { x: 100, y: 104 },
-  espalda: { x: 100, y: 112 },
-  manga: { x: 38, y: 72 },
-  otro: { x: 100, y: 104 },
+const POSICIONES_POR_PRENDA: Record<string, Record<string, { x: number; y: number }>> = {
+  remera: {
+    pecho_izquierdo: { x: 74, y: 96 },
+    pecho_centro: { x: 100, y: 104 },
+    espalda: { x: 100, y: 112 },
+    manga: { x: 38, y: 72 },
+    otro: { x: 100, y: 104 },
+  },
+  chomba: {
+    pecho_izquierdo: { x: 74, y: 96 },
+    pecho_centro: { x: 100, y: 104 },
+    espalda: { x: 100, y: 112 },
+    manga: { x: 38, y: 72 },
+    otro: { x: 100, y: 104 },
+  },
+  buzo: {
+    pecho_izquierdo: { x: 74, y: 96 },
+    pecho_centro: { x: 100, y: 104 },
+    espalda: { x: 100, y: 112 },
+    manga: { x: 38, y: 72 },
+    otro: { x: 100, y: 104 },
+  },
+  campera: {
+    pecho_izquierdo: { x: 74, y: 96 },
+    pecho_centro: { x: 100, y: 104 },
+    espalda: { x: 100, y: 112 },
+    manga: { x: 38, y: 72 },
+    otro: { x: 100, y: 104 },
+  },
+  pantalon: {
+    pierna_izq: { x: 78, y: 130 },
+    pierna_der: { x: 122, y: 130 },
+    bolsillo: { x: 76, y: 65 },
+    pierna_lateral: { x: 60, y: 140 },
+    otro: { x: 100, y: 130 },
+  },
+  gorra: {
+    frente: { x: 100, y: 82 },
+    lateral: { x: 64, y: 88 },
+    visera: { x: 145, y: 132 },
+    trasero: { x: 145, y: 92 },
+    otro: { x: 100, y: 82 },
+  },
+  delantal: {
+    pecho_centro: { x: 100, y: 55 },
+    bolsillo: { x: 100, y: 159 },
+    falda: { x: 100, y: 110 },
+    otro: { x: 100, y: 100 },
+  },
+  otro: {
+    frente: { x: 100, y: 104 },
+    espalda: { x: 100, y: 112 },
+    lateral: { x: 45, y: 90 },
+    otro: { x: 100, y: 104 },
+  },
 };
 
-const TAMANIOS_MOCK: Record<string, number> = {
-  pequeno: 24,
-  mediano: 46,
-  grande: 82,
+const TAMANIOS_MOCK_POR_PRENDA: Record<string, Record<string, number>> = {
+  gorra: { pequeno: 16, mediano: 28, grande: 42 },
+  pantalon: { pequeno: 20, mediano: 34, grande: 48 },
+  delantal: { pequeno: 22, mediano: 42, grande: 64 },
+  remera: { pequeno: 24, mediano: 46, grande: 76 },
+  chomba: { pequeno: 24, mediano: 46, grande: 76 },
+  buzo: { pequeno: 24, mediano: 48, grande: 78 },
+  campera: { pequeno: 24, mediano: 48, grande: 78 },
+  otro: { pequeno: 24, mediano: 46, grande: 76 },
 };
 
 export function MockupPrenda({
@@ -119,15 +176,17 @@ export function MockupPrenda({
   const claro = relleno === "#FFFFFF" || relleno === "#D8D2C8";
   const trazo = claro ? "#B9B0A2" : "rgba(255,255,255,0.34)";
 
-  const pos = POSICIONES[ubicacion] ?? POSICIONES.pecho_centro;
-  const lado = TAMANIOS_MOCK[tamanio] ?? TAMANIOS_MOCK.mediano;
+  const mapaPos = POSICIONES_POR_PRENDA[prenda] ?? POSICIONES_POR_PRENDA.remera;
+  const pos = mapaPos[ubicacion] ?? Object.values(mapaPos)[0] ?? { x: 100, y: 104 };
+
+  const mapaTam = TAMANIOS_MOCK_POR_PRENDA[prenda] ?? TAMANIOS_MOCK_POR_PRENDA.remera;
+  const lado = mapaTam[tamanio] ?? mapaTam.mediano;
+
   const sinLogo = tecnica === "sin_personalizacion";
 
   const etiquetaLogo = sinLogo
     ? "Prenda sin personalización"
-    : `Logo ${tamanio || "mediano"} en ${
-        ubicacion === "espalda" ? "la espalda" : (ubicacion || "pecho").replace(/_/g, " ")
-      }`;
+    : `Logo ${tamanio || "mediano"} en ${ubicacion.replace(/_/g, " ")}`;
 
   return (
     <figure className={cn("flex flex-col items-center", className)}>
@@ -176,7 +235,7 @@ export function MockupPrenda({
               <text
                 textAnchor="middle"
                 dominantBaseline="central"
-                fontSize={lado > 40 ? 11 : 8}
+                fontSize={lado > 40 ? 11 : lado > 24 ? 9 : 7}
                 fontWeight={700}
                 fill="var(--color-tinta)"
               >
@@ -186,9 +245,9 @@ export function MockupPrenda({
           )}
         </svg>
 
-        {ubicacion === "espalda" && !sinLogo && (
+        {(ubicacion === "espalda" || ubicacion === "trasero") && !sinLogo && (
           <span className="absolute top-3 right-3 rounded-full bg-[var(--color-tinta)] px-2.5 py-1 text-[10px] font-bold tracking-wide text-[var(--color-crema)] uppercase">
-            Espalda
+            Vista Espalda
           </span>
         )}
       </div>

@@ -128,19 +128,83 @@ export const TECNICAS = [
 
 export type TecnicaValue = (typeof TECNICAS)[number]["value"];
 
-export const UBICACIONES: Opcion[] = [
-  { value: "pecho_izquierdo", label: "Pecho izquierdo" },
-  { value: "pecho_centro", label: "Pecho centro" },
-  { value: "espalda", label: "Espalda" },
-  { value: "manga", label: "Manga" },
-  { value: "otro", label: "Otra ubicación" },
-];
+export const UBICACIONES_POR_PRENDA: Record<string, Opcion[]> = {
+  remera: [
+    { value: "pecho_izquierdo", label: "Pecho izquierdo" },
+    { value: "pecho_centro", label: "Pecho centro" },
+    { value: "espalda", label: "Espalda" },
+    { value: "manga", label: "Manga" },
+    { value: "otro", label: "Otra ubicación" },
+  ],
+  chomba: [
+    { value: "pecho_izquierdo", label: "Pecho izquierdo" },
+    { value: "pecho_centro", label: "Pecho centro" },
+    { value: "espalda", label: "Espalda" },
+    { value: "manga", label: "Manga" },
+    { value: "otro", label: "Otra ubicación" },
+  ],
+  buzo: [
+    { value: "pecho_izquierdo", label: "Pecho izquierdo" },
+    { value: "pecho_centro", label: "Pecho centro" },
+    { value: "espalda", label: "Espalda" },
+    { value: "manga", label: "Manga" },
+    { value: "otro", label: "Otra ubicación" },
+  ],
+  campera: [
+    { value: "pecho_izquierdo", label: "Pecho izquierdo" },
+    { value: "pecho_centro", label: "Pecho centro" },
+    { value: "espalda", label: "Espalda" },
+    { value: "manga", label: "Manga" },
+    { value: "otro", label: "Otra ubicación" },
+  ],
+  pantalon: [
+    { value: "pierna_izq", label: "Pierna izq. (frente)" },
+    { value: "pierna_der", label: "Pierna der. (frente)" },
+    { value: "bolsillo", label: "Bolsillo / Cintura" },
+    { value: "pierna_lateral", label: "Lateral pierna" },
+    { value: "otro", label: "Otra ubicación" },
+  ],
+  gorra: [
+    { value: "frente", label: "Frente centro" },
+    { value: "lateral", label: "Lateral / Costado" },
+    { value: "visera", label: "Visera" },
+    { value: "trasero", label: "Parte trasera" },
+    { value: "otro", label: "Otra ubicación" },
+  ],
+  delantal: [
+    { value: "pecho_centro", label: "Pecho (Peto)" },
+    { value: "bolsillo", label: "Bolsillo delantero" },
+    { value: "falda", label: "Falda / Inferior" },
+    { value: "otro", label: "Otra ubicación" },
+  ],
+  otro: [
+    { value: "frente", label: "Frente / Centro" },
+    { value: "espalda", label: "Espalda" },
+    { value: "lateral", label: "Lateral" },
+    { value: "otro", label: "Otra ubicación" },
+  ],
+};
+
+export function obtenerUbicaciones(prenda: string): Opcion[] {
+  return UBICACIONES_POR_PRENDA[prenda] ?? UBICACIONES_POR_PRENDA.remera;
+}
+
+export function buscarUbicacion(prenda: string, value: string): Opcion | undefined {
+  const ubicaciones = obtenerUbicaciones(prenda);
+  return ubicaciones.find((u) => u.value === value);
+}
+
+export const UBICACIONES = UBICACIONES_POR_PRENDA.remera;
 
 export const TAMANIOS: Opcion[] = [
-  { value: "pequeno", label: "Pequeño", desc: "Logo en pecho (~8 cm)" },
+  { value: "pequeno", label: "Pequeño", desc: "Detalle / Pecho (~8 cm)" },
   { value: "mediano", label: "Mediano", desc: "Estampa central (~15 cm)" },
-  { value: "grande", label: "Grande", desc: "Espalda completa (~30 cm)" },
+  { value: "grande", label: "Grande", desc: "Estampa amplia (~30 cm)" },
 ];
+
+export function buscarTamanio(value: string): Opcion | undefined {
+  return TAMANIOS.find((t) => t.value === value);
+}
 
 /**
  * Tramos de cantidad. Reemplazan al input numérico libre del sitio actual,
