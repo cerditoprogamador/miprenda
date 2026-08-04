@@ -143,17 +143,30 @@ const TextLoop = ({
       }
       if (!length) return;
 
+      // Fallback estimate if text measurement isn't ready yet
+      if (unitWidth <= 0 && unit) {
+        unitWidth = unit.length * fontSize * 0.6;
+      }
+
       const reps = unitWidth > 0 ? Math.max(1, Math.round(length / unitWidth)) : 1;
       setMetrics(prev => (prev.length === length && prev.reps === reps ? prev : { length, reps }));
     };
 
     measure();
+
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       document.fonts.ready.then(measure).catch(() => {});
     }
 
+    let ro: ResizeObserver | null = null;
+    if (typeof window !== 'undefined' && 'ResizeObserver' in window && rootRef.current) {
+      ro = new ResizeObserver(measure);
+      ro.observe(rootRef.current);
+    }
+
     return () => {
       cancelled = true;
+      if (ro) ro.disconnect();
     };
   }, [d, unit, fontSize, fontWeight, letterSpacing]);
 
@@ -185,20 +198,25 @@ const TextLoop = ({
     });
 
     const root = rootRef.current;
-    const pause = () => tween.pause();
-    const resume = () => tween.resume();
+    // Only listen to mouse hover on devices that support true hover (desktop).
+    // Touch scrolling on mobile triggers pointerenter without pointerleave, which would permanently freeze the loop.
+    const supportsHover =
+      typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
 
-    if (pauseOnHover && root) {
-      root.addEventListener('pointerenter', pause);
-      root.addEventListener('pointerleave', resume);
+    if (pauseOnHover && root && supportsHover) {
+      const pause = () => tween.pause();
+      const resume = () => tween.resume();
+      root.addEventListener('mouseenter', pause);
+      root.addEventListener('mouseleave', resume);
+      return () => {
+        tween.kill();
+        root.removeEventListener('mouseenter', pause);
+        root.removeEventListener('mouseleave', resume);
+      };
     }
 
     return () => {
       tween.kill();
-      if (pauseOnHover && root) {
-        root.removeEventListener('pointerenter', pause);
-        root.removeEventListener('pointerleave', resume);
-      }
     };
   }, [metrics, speed, direction, pauseOnHover]);
 

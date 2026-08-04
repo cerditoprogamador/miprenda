@@ -29,7 +29,7 @@ export function MarqueeProductos() {
         ribbon
         ribbonColor="var(--color-tinta)"
         ribbonWidth={96}
-        pauseOnHover
+        pauseOnHover={false}
         preserveAspectRatio="xMidYMid slice"
         className="h-full [&>svg]:h-full"
       />
