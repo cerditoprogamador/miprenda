@@ -21,7 +21,7 @@ const DEMOS = TECNICAS.filter((t) => t.value !== "sin_personalizacion").map(
 
 function TarjetasDesktop() {
   return (
-    <CardSwap width={300} height={380} cardDistance={40} verticalDistance={45} delay={3200} pauseOnHover>
+    <CardSwap width={300} height={380} cardDistance={40} verticalDistance={45} delay={4200} pauseOnHover>
       {DEMOS.map((d) => (
         <Card
           key={d.value}
@@ -48,7 +48,7 @@ function TarjetasDesktop() {
 
 function TarjetasMobile() {
   return (
-    <CardSwap width={200} height={260} cardDistance={35} verticalDistance={40} delay={3200} pauseOnHover>
+    <CardSwap width={200} height={260} cardDistance={35} verticalDistance={40} delay={4200} pauseOnHover>
       {DEMOS.map((d) => (
         <Card
           key={d.value}

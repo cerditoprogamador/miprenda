@@ -12,7 +12,7 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[92vh] items-center overflow-hidden pt-24 pb-16 sm:pt-28"
+      className="relative flex min-h-[92vh] items-center overflow-hidden pt-32 pb-16 sm:pt-28"
     >
       <FondoHero />
 
